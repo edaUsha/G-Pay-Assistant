@@ -58,6 +58,8 @@ The backend also validates transaction ownership, account balances and transacti
 ## Project Structure
 
 The project is organized into separate components for the Flask application, AI agent, MCP server, database operations and frontend templates.
+```bash
+GPay Assistant
 ├───.vscode
 │       settings.json
 │       
@@ -105,6 +107,8 @@ The project is organized into separate components for the Flask application, AI 
         ledger.cpython-311.pyc
         model.cpython-311.pyc
         transaction_service.cpython-311.pyc
+```
+
 
 ## Design Idea
 <img width="638" height="382" alt="Screenshot 2026-11-30 172210" src="https://github.com/user-attachments/assets/bdf59730-7f89-4bf2-8671-b8a62bfd217e" />
