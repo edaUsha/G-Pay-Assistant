@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P Payment System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Clean, Solid Flat Yellow Layout Window Frame */
+        .app-container {
+            background-color: #FCE79F;
+            width: 340px;
+            height: 520px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            padding: 35px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        h2 {
+            font-size: 30px;
+            margin: 0 0 35px 0;
+            color: #222;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .input-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        /* Mockup Field Input Styling */
+        .form-control {
+            background-color: #C0C888;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 15px;
+            color: #222;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        /* Dropdown selector matching your flat palette variables */
+        select.form-control {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .logged-in-badge {
+            font-size: 14px;
+            color: #444;
+            font-weight: 600;
+            margin-bottom: 25px;
+            background-color: rgba(192, 200, 136, 0.4);
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* Flat Interactive Buttons UI Elements */
+        .btn {
+            background-color: #C0C888;
+            color: #222;
+            border: none;
+            padding: 14px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 12px;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            box-sizing: border-box;
+            transition: opacity 0.15s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #C0C888;
+            color: #222;
+        }
+
+        /* Dynamic Feedback Text Layouts */
+        .status-msg {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+        .text-success { color: #2e7d32; font-size: 13px; font-weight: bold; margin-bottom: 15px; }
+        .text-error { color: #c62828; font-size: 13px; font-weight: bold; margin-bottom: 15px; }
+        
+        .balance-display {
+            font-size: 32px;
+            font-weight: 700;
+            color: #222;
+            margin: 20px 0;
+        }
+        /* AI Assistant Chat Interface */
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .chat-header {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        .chat-messages {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            background: rgba(255,255,255,0.35);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-message {
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.4;
+            max-width: 85%;
+            overflow-wrap: anywhere;
+        }
+
+        .user-message {
+            background: #C0C888;
+            align-self: flex-end;
+        }
+
+        .bot-message {
+            background: #fff;
+            align-self: flex-start;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: none;
+            border-radius: 20px;
+            background: #fff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .chat-send {
+            border: none;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            background: #C0C888;
+            font-size: 17px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .chat-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .chat-status {
+            font-size: 11px;
+            color: #555;
+            min-height: 16px;
+            margin-bottom: 5px;
+        }
+
+        .chat-back {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- ========================================== -->
+        <!-- DESKTOP 6: LOGIN CREDENTIALS GATEWAY -->
+        <!-- ========================================== -->
+        {% if screen == 'desktop_6' %}
+        <h2>P2P System</h2>
+        <div style="margin-top: -15px; font-weight: bold; font-size: 16px; margin-bottom: 20px; color: #444;">Login Credentials</div>
+        
+        {% if msg_success %}
+            <div class="text-success">✅ {{ msg_success }}</div>
+        {% endif %}
+        {% if msg_error %}
+            <div class="text-error">❌ {{ msg_error }}</div>
+        {% endif %}
+
+        <form action="/login" method="POST" style="margin-bottom: 0;">
+            <div class="input-title">Name:</div>
+            <input type="text" name="username" class="form-control" placeholder="Enter User ID" required>
+            
+            <div class="input-title">Password:</div>
+            <input type="password" name="password" class="form-control" placeholder="Enter Password" required>
+            
+            <button type="submit" class="btn" style="margin-top: 10px; margin-bottom: 10px;">Login</button>
+        </form>
+        
+        <!-- Solid Block Layout Action for New Account Onboarding -->
+        <a href="/register-screen" class="btn btn-secondary">Register</a>
+
+        <!-- ========================================== -->
+        <!-- NEW CARD: ACCOUNT ONBOARDING PROFILE FORM  -->
+        <!-- ========================================== -->
+        {% elif screen == 'register' %}
+        <h2>P2P System</h2>
+        <div style="margin-top: -15px; font-weight: bold; font-size: 16px; margin-bottom: 25px; color: #444;">Create Account</div>
+        
+        <form action="/register" method="POST">
+            <div class="input-title">User ID:</div>
+            <input type="text" name="reg_username" class="form-control" placeholder="Create Unique ID" required autocomplete="off">
+            
+            <div class="input-title">Password:</div>
+            <input type="password" name="reg_password" class="form-control" placeholder="Create Password" required>
+            
+            <div class="input-title">Currency:</div>
+            <input
+                type="text"
+                class="form-control"
+                value="INR (₹)"
+                readonly
+            >
+                        
+            <button type="submit" class="btn" style="margin-top: 20px; margin-bottom: 10px;">Create Profile</button>
+            <a href="/" class="btn btn-secondary">Back to Login</a>
+        </form>
+
+        <!-- ========================================== -->
+        <!-- DESKTOP 1: MAIN NAVIGATION MENU -->
+        <!-- ========================================== -->
+        {% elif screen == 'desktop_1' %}
+        <h2>P2P System</h2>
+        <div style="margin-top: 20px;">
+            <a href="/pay-screen" class="btn">Pay Someone</a>
+            <a href="/check-balance" class="btn">Check Balance</a>
+            <a href="/assistant" class="btn">AI Assistant</a>
+            <a href="/logout" class="btn btn-secondary" style="margin-top: 35px;">Logout</a>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- DESKTOP 2: INTERACTIVE TRANSACTION SCREEN -->
+        <!-- ========================================== -->
+        {% elif screen == 'desktop_2' %}
+        <h2>P2P System</h2>
+        <div class="logged-in-badge">Logged in as: {{ session['user_id'] }}</div>
+        
+        <form action="/process-payment" method="POST">
+            <div class="input-title">Reciever ID:</div>
+            <input type="text" name="receiver_id" class="form-control" required autocomplete="off">
+            
+            <div class="input-title">Amount:</div>
+            <input type="number" name="amount" class="form-control" min="1" required>
+            
+            <button type="submit" class="btn" style="margin-top: 15px; margin-bottom: 10px;">SEND</button>
+            <a href="/logout" class="btn btn-secondary">Logout</a>
+        </form>
+        <a href="/home" class="btn" style="margin-top: auto;">
+            Back to Home
+        </a>
+        
+        <!-- DESKTOP 14: MEDIUM-VALUE TRANSACTION CONFIRMATION -->
+        {% elif screen == 'desktop_14' %}
+
+        <h2>P2P System</h2>
+
+        <div class="status-msg">
+            ARE YOU SURE?
+        </div>
+
+        <div class="input-title">
+            Recipient: {{ receiver }}
+        </div>
+
+        <div class="input-title">
+            Amount: ₹{{ "{:,.2f}".format(amount) }}
+        </div>
+
+        <form action="/confirm-payment" method="POST">
+            <button type="submit" name="action" value="confirm" class="btn">
+                YES, CONFIRM
+            </button>
+
+            <button type="submit" name="action" value="cancel" class="btn btn-secondary">
+                NO, CANCEL
+            </button>
+        </form>
+
+
+        <!-- DESKTOP 15: HIGH-VALUE TRANSACTION CONFIRMATION -->
+        {% elif screen == 'desktop_15' %}
+
+        <h2>P2P System</h2>
+
+        <div class="status-msg">
+            HIGH-VALUE TRANSFER
+        </div>
+
+        <div class="input-title">
+            Recipient: {{ receiver }}
+        </div>
+
+        <div class="input-title">
+            Amount: ₹{{ "{:,.2f}".format(amount) }}
+        </div>
+
+        <div class="text-error">
+            Additional OTP verification will be required.
+        </div>
+
+        <form action="/confirm-payment" method="POST">
+            <button type="submit" name="action" value="confirm" class="btn">
+                YES, CONTINUE
+            </button>
+
+            <button type="submit" name="action" value="cancel" class="btn btn-secondary">
+                NO, CANCEL
+            </button>
+        </form>
+
+        <!-- DESKTOP 17: OTP VERIFICATION -->
+        {% elif screen == 'desktop_17' %}
+
+        <h2>P2P System</h2>
+
+        <div class="status-msg">
+            OTP VERIFICATION
+        </div>
+
+        <div class="input-title">
+            Transaction to: {{ receiver }}
+        </div>
+
+        <div class="input-title">
+            Amount: ₹{{ "{:,.2f}".format(amount) }}
+        </div>
+
+        <div class="text-success">
+            A simulated OTP has been generated.
+            Check your Flask terminal.
+        </div>
+
+        {% if otp_error %}
+        <div class="text-error">{{ otp_error }}</div>
+        {% endif %}
+
+        <form action="/verify-otp" method="POST">
+
+            <div class="input-title">Enter 6-digit OTP:</div>
+
+            <input
+                type="text"
+                name="otp"
+                class="form-control"
+                placeholder="Enter OTP"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                required
+            >
+
+            <button type="submit" class="btn">
+                VERIFY OTP
+            </button>
+
+        </form>
+
+        <form action="/confirm-payment" method="POST">
+            <button type="submit" name="action" value="cancel"
+                    class="btn btn-secondary">
+                CANCEL TRANSACTION
+            </button>
+        </form>
+
+        <!-- DESKTOP 18: FINAL PAYMENT CONFIRMATION -->
+        {% elif screen == 'desktop_18' %}
+
+        <h2>P2P System</h2>
+
+        <div class="status-msg text-success">
+            OTP VERIFIED!
+        </div>
+
+        <div class="input-title">
+            Recipient: {{ receiver }}
+        </div>
+
+        <div class="input-title">
+            Amount: ₹{{ "{:,.2f}".format(amount) }}
+        </div>
+
+        <div class="text-success">
+            Identity verification successful.
+            Confirm once more to execute the transfer.
+        </div>
+
+        <form action="/execute-payment" method="POST">
+
+            <button type="submit" name="action" value="confirm"
+                    class="btn">
+                CONFIRM PAYMENT
+            </button>
+
+            <button type="submit" name="action" value="cancel"
+                    class="btn btn-secondary">
+                CANCEL
+            </button>
+
+        </form>
+
+
+        <!-- DESKTOP 12: TRANSACTION CANCELLED -->
+        {% elif screen == 'desktop_12' %}
+
+        <h2>P2P System</h2>
+
+        <div class="status-msg text-error">
+            TRANSACTION CANCELLED
+        </div>
+
+        <a href="/home" class="btn" style="margin-top: auto;">
+            Back to Home
+        </a>
+
+        <!-- ========================================== -->
+        <!-- DESKTOP 3: TRANSACTION SUCCESS WINDOW -->
+        <!-- ========================================== -->
+        {% elif screen == 'desktop_3' %}
+        <h2>P2P System</h2>
+        <div class="status-msg text-success" style="font-size: 18px;">AMOUNT SENT To {{ receiver }}!</div>
+        <a href="/home" class="btn" style="margin-top: auto;">Return Home</a>
+
+        <!-- ========================================== -->
+        <!-- DESKTOP 4: RECIEPENT INVALID INTERCEPT -->
+        <!-- ========================================== -->
+        {% elif screen == 'desktop_4' %}
+        <h2>P2P System</h2>
+        <div class="status-msg text-error" style="font-size: 18px;">RECIEPENT INVALID</div>
+        <a href="/pay-screen" class="btn" style="margin-top: auto;">Try Again</a>
+
+        <!-- ========================================== -->
+        <!-- DESKTOP 5: INSUFFICIENT BALANCE WARNING -->
+        <!-- ========================================== -->
+        {% elif screen == 'desktop_5' %}
+        <h2>P2P System</h2>
+        <div class="status-msg text-error" style="font-size: 18px;">INSUFFICIENT AMOUNT</div>
+        <a href="/pay-screen" class="btn" style="margin-top: auto;">Try Again</a>
+
+        <!-- ========================================== -->
+        <!-- DESKTOP 7: ISOLATED USER BALANCE VIEW -->
+        <!-- ========================================== -->
+        {% elif screen == 'desktop_7' %}
+        <h2>P2P System</h2>
+        <div class="input-title" style="margin-top: 15px;">Balance of User</div>
+        <div class="balance-display">{{ balance_val }} {{ currency_val }}</div>
+        <a href="/home" class="btn" style="margin-top: auto;">Back</a>
+        <!-- AI ASSISTANT CHAT SCREEN -->
+        {% elif screen == 'desktop_8' %}
+
+        <h2 style="font-size: 25px; margin-bottom: 10px;">
+            AI Assistant
+        </h2>
+
+        <div class="chat-container">
+
+            <div class="chat-header">
+                Welcome, {{ session['user_id'] }}!
+                <br>
+                <span style="font-weight: normal;">
+                    Ask me about your account and transactions.
+                </span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="chat-message bot-message">
+                    Hello! I'm your GPay Assistant.
+                    How can I help you today?
+                </div>
+
+            </div>
+
+            <div class="chat-status" id="chatStatus"></div>
+
+            <form class="chat-input-area" id="chatForm">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    class="chat-input"
+                    placeholder="Type your message..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="chat-send"
+                    id="sendButton"
+                    aria-label="Send message"
+                >
+                    ➤
+                </button>
+
+            </form>
+
+            <a href="/home" class="btn btn-secondary chat-back">
+                Back to Home
+            </a>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- AI EXPLOIT ENGINE DEFENSE NOTIFICATION -->
+        <!-- ========================================== -->
+        {% elif screen == 'ml_block' %}
+        <h2>Blocked</h2>
+        <div class="status-msg text-error" style="font-size: 18px;">🚨 SECURITY ALERT:<br>FRAUD VECTOR TRIGGERED BY ML ENGINE</div>
+        <a href="/home" class="btn" style="margin-top: auto;">Back to Safety</a>
+        {% endif %}
+
+    </div>
+{% if screen == 'desktop_8' %}
+<script>
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatStatus = document.getElementById("chatStatus");
+    const sendButton = document.getElementById("sendButton");
+
+    function addMessage(message, sender) {
+        const messageElement = document.createElement("div");
+
+        messageElement.classList.add(
+            "chat-message",
+            sender === "user" ? "user-message" : "bot-message"
+        );
+
+        messageElement.textContent = message;
+
+        chatMessages.appendChild(messageElement);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    chatForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const message = chatInput.value.trim();
+
+        if (!message) return;
+
+        // Display user's message
+        addMessage(message, "user");
+
+        chatInput.value = "";
+        chatInput.disabled = true;
+        sendButton.disabled = true;
+        chatStatus.textContent = "Assistant is thinking...";
+
+        try {
+            const response = await fetch("/assistant/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: message
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Something went wrong."
+                );
+            }
+
+            addMessage(data.response, "bot");
+
+        } catch (error) {
+            addMessage(
+                error.message || "Unable to contact the assistant.",
+                "bot"
+            );
+
+        } finally {
+            chatInput.disabled = false;
+            sendButton.disabled = false;
+            chatStatus.textContent = "";
+            chatInput.focus();
+        }
+    });
+</script>
+{% endif %}
+</body>
+</html>

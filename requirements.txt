@@ -1,0 +1,10 @@
+pandas
+scikit-learn
+requests
+imbalanced-learn
+streamlit
+Flask
+fastmcp
+ollama
+python-dotenv
+groq
