@@ -58,6 +58,53 @@ The backend also validates transaction ownership, account balances and transacti
 ## Project Structure
 
 The project is organized into separate components for the Flask application, AI agent, MCP server, database operations and frontend templates.
+├───.vscode
+│       settings.json
+│       
+├───ai_agent
+│   │   agent.py
+│   │   llm.py
+│   │   __init__.py
+│   │   
+│   └───__pycache__
+│           agent.cpython-311.pyc
+│           llm.cpython-311.pyc
+│           __init__.cpython-311.pyc
+│           
+├───data
+│       pending_transactions.db
+│       simulated_otp.log
+│       transactions.csv
+│       users.csv
+│       
+├───mcp_client
+│   │   client.py
+│   │   __init__.py
+│   │   
+│   └───__pycache__
+│           client.cpython-311.pyc
+│           __init__.cpython-311.pyc
+│           
+├───mcp_server
+│   │   server.py
+│   │   tools.py
+│   │   __init__.py
+│   │   
+│   └───__pycache__
+│           server.cpython-311.pyc
+│           tools.cpython-311.pyc
+│           __init__.cpython-311.pyc
+│           
+├───transaction_service.py
+│       
+├───templates
+│       index.html
+│       ledger_view.html
+│       
+└───__pycache__
+        ledger.cpython-311.pyc
+        model.cpython-311.pyc
+        transaction_service.cpython-311.pyc
 
 ## Design Idea
 <img width="638" height="382" alt="Screenshot 2026-11-30 172210" src="https://github.com/user-attachments/assets/bdf59730-7f89-4bf2-8671-b8a62bfd217e" />
