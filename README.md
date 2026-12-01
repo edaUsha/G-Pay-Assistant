@@ -59,6 +59,13 @@ The backend also validates transaction ownership, account balances and transacti
 
 The project is organized into separate components for the Flask application, AI agent, MCP server, database operations and frontend templates.
 
+## Design Idea
+<img width="638" height="382" alt="Screenshot 2026-11-30 172210" src="https://github.com/user-attachments/assets/bdf59730-7f89-4bf2-8671-b8a62bfd217e" />
+
+<img width="815" height="395" alt="Screenshot 2026-11-30 173358" src="https://github.com/user-attachments/assets/db7e1b82-bc04-488a-b47b-36b884c2fde6" />
+
+
+
 ### AI and MCP Security
 
 - **Restricted Tool Access:** The LLM is exposed to only three permitted MCP tools: `check_balance()`, `get_transaction_history()`, and `create_payment()`.
